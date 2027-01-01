@@ -119,7 +119,9 @@
 </head>
 <body>
 
-<audio id="bgm" loop preload="auto"></audio>
+<audio id="bgm" preload="auto">
+  <source src="weanbo1.mp3" type="audio/mpeg">
+</audio>
 <button class="bgm-btn" id="bgmBtn" title="背景音乐">♪</button>
 
 <div class="top"><div class="wrap"><span>我的文案</span><span><a href="javascript:void(0)" onclick="openPwd('music')">☆</a></span></div></div>
@@ -422,9 +424,21 @@ var navs = document.querySelectorAll('nav a'), panels = document.querySelectorAl
 navs.forEach(function(n){ n.onclick=function(){ navs.forEach(x=>x.classList.remove('active')); panels.forEach(p=>p.classList.remove('active')); n.classList.add('active'); document.getElementById(n.dataset.target).classList.add('active'); window.scrollTo(0,0); }; });
 
 var audioStoreKey = 'liangweian_audios'; var currentAudioUrl = ''; var bgm = $('bgm'); var bgmOn = true;
+var bgmList = ['weanbo1.mp3','weanbo2.mp3','weanbo3.mp3','weanbo4.mp3'];
+var bgmIndex = 0;
 function getAudios(){ return JSON.parse(localStorage.getItem(audioStoreKey) || '[]'); }
 function saveAudios(list){ localStorage.setItem(audioStoreKey, JSON.stringify(list)); }
-function playBgm(){ var list = getAudios(); if(list[0] && list[0].url){ bgm.src = list[0].url; if(bgmOn) bgm.play().catch(function(){}); } }
+function playBgm(){
+  if(bgmOn){
+    bgm.src = bgmList[bgmIndex];
+    bgm.play().catch(function(){});
+  }
+}
+bgm.addEventListener('ended', function(){
+  bgmIndex = (bgmIndex + 1) % bgmList.length;
+  bgm.src = bgmList[bgmIndex];
+  if(bgmOn) bgm.play().catch(function(){});
+});
 function renderAudioList(){
   var list = getAudios();
   if(list.length === 0){ list = [{name:'梁未安的作品原声', url:'', video:'', cover:'', time:'2026-12-31 20:08', liked:false}]; saveAudios(list); }
