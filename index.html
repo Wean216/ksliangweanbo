@@ -53,7 +53,7 @@
   .emo-pair { margin-bottom:22px; }
   .emo-pair p { margin:0; }
   .emo-dot { font-size:14px; color:#bbb; line-height:1; margin:0 0 22px; padding-left:0; }
-  .night-dark { background:#000; margin-top:24px; padding:20px 0 28px; }
+  .night-dark { background:#000; margin-top:24px; padding:20px 18px 28px; }
   .night-dark .emo-item h3 { color:#fff; }
   .night-dark .emo-item p { color:#fff; }
   .night-dark .emo-pair p { color:#fff; }
@@ -105,7 +105,7 @@
   .publish-btn { width:100%; border:none; border-radius:22px; padding:12px; color:#fff; font-size:15px; background:linear-gradient(90deg,#ff9ecd,#c9a8ff); cursor:pointer; margin-top:8px; }
   .audio-close { position:sticky; top:0; text-align:right; margin-bottom:4px; }
   .audio-close button { border:none; background:none; font-size:22px; color:#999; cursor:pointer; }
-  .bgm-btn { position:fixed; right:16px; bottom:120px; width:26px; height:26px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(231,84,160,.2); border:none; color:var(--pink-deep); font-size:14px; cursor:pointer; z-index:80; display:flex; align-items:center; justify-content:center; line-height:1; }
+  .bgm-btn { position:fixed; right:8px; bottom:20px; width:26px; height:26px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(231,84,160,.2); border:none; color:var(--pink-deep); font-size:14px; cursor:pointer; z-index:80; display:flex; align-items:center; justify-content:center; line-height:1; }
   .pwd-mask { display:none; position:fixed; inset:0; z-index:150; background:rgba(122,42,85,.35); align-items:center; justify-content:center; padding:20px; }
   .pwd-mask.show { display:flex; }
   .pwd-box { background:#fff; border-radius:16px; padding:22px; width:100%; max-width:300px; text-align:center; box-shadow:0 10px 30px rgba(231,84,160,.25); }
@@ -408,7 +408,7 @@ function applyData(d){
   document.querySelector('#night .emo-quote').textContent = '——梁未安 深夜版';
   var nh = document.querySelectorAll('#night .emo-item h3'), np = document.querySelectorAll('#night .emo-item p');
   nh[0].textContent=d.nightH1; np[0].textContent=d.nightP1; nh[1].textContent=d.nightH2; np[1].textContent=d.nightP2; nh[2].textContent=d.nightH3; np[2].textContent=d.nightP3;
-  var nd = document.querySelector('#night .night-dark'); if(nd){ nd.style.background='#000'; nd.style.marginTop='24px'; nd.style.padding='20px 0 28px'; }
+  var nd = document.querySelector('#night .night-dark'); if(nd){ nd.style.background='#000'; nd.style.marginTop='24px'; nd.style.padding='20px 18px 28px'; }
 }
 function loadData(){ var s = localStorage.getItem('liangweian_data'); var d = s ? JSON.parse(s) : defaults; applyData(d); fillForm(d); }
 function saveAuthor(){ var d={}; keys.forEach(function(k){ d[k]=$(k).value; }); localStorage.setItem('liangweian_data', JSON.stringify(d)); applyData(d); closeAuthor(); alert('已保存，刷新不丢失'); }
