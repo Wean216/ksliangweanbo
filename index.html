@@ -468,9 +468,12 @@ function publishAudio(){
   l.unshift({name:name, url:url, video:video, cover:cover, time:now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate()+' '+now.getHours()+':'+now.getMinutes(), liked:false});
   saveAudios(l); renderAudioList(); resetAudioForm(); playBgm(); alert('已发布到原声');
 }
-$('bgmBtn').onclick = function(){ bgmOn = !bgmOn; if(bgmOn){ playBgm(); this.textContent='♪'; } else { bgm.pause(); this.textContent='✕'; } };
-document.addEventListener('click', function once(){ playBgm(); document.removeEventListener('click', once); });
-loadData(); renderAudioList(); playBgm();
+$('bgmBtn').onclick = function(e){ e.stopPropagation(); bgmOn = !bgmOn; if(bgmOn){ playBgm(); this.textContent='♪'; } else { bgm.pause(); this.textContent='✕'; } };
+function tryPlay(){ if(!bgmOn) return; bgm.src = bgmList[bgmIndex]; var p = bgm.play(); if(p) p.catch(function(){}); }
+document.addEventListener('touchstart', tryPlay, {once:true, passive:true});
+document.addEventListener('click', tryPlay, {once:true});
+window.addEventListener('load', function(){ setTimeout(tryPlay, 300); });
+loadData(); renderAudioList(); tryPlay();
 </script>
 </body>
 </html>
