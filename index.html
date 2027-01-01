@@ -53,7 +53,7 @@
   .emo-pair { margin-bottom:22px; }
   .emo-pair p { margin:0; }
   .emo-dot { font-size:14px; color:#bbb; line-height:1; margin:0 0 22px; padding-left:0; }
-  .night-dark { background:#000; margin-top:24px; padding:20px 18px 28px; }
+  .night-dark { background:#000; margin-top:24px; padding:20px 0 28px; }
   .night-dark .emo-item h3 { color:#fff; }
   .night-dark .emo-item p { color:#fff; }
   .night-dark .emo-pair p { color:#fff; }
@@ -105,7 +105,7 @@
   .publish-btn { width:100%; border:none; border-radius:22px; padding:12px; color:#fff; font-size:15px; background:linear-gradient(90deg,#ff9ecd,#c9a8ff); cursor:pointer; margin-top:8px; }
   .audio-close { position:sticky; top:0; text-align:right; margin-bottom:4px; }
   .audio-close button { border:none; background:none; font-size:22px; color:#999; cursor:pointer; }
-  .bgm-btn { position:fixed; right:8px; bottom:20px; width:26px; height:26px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(231,84,160,.2); border:none; color:var(--pink-deep); font-size:14px; cursor:pointer; z-index:80; display:flex; align-items:center; justify-content:center; line-height:1; }
+  .bgm-btn { position:fixed; right:16px; bottom:120px; width:26px; height:26px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(231,84,160,.2); border:none; color:var(--pink-deep); font-size:14px; cursor:pointer; z-index:80; display:flex; align-items:center; justify-content:center; line-height:1; }
   .pwd-mask { display:none; position:fixed; inset:0; z-index:150; background:rgba(122,42,85,.35); align-items:center; justify-content:center; padding:20px; }
   .pwd-mask.show { display:flex; }
   .pwd-box { background:#fff; border-radius:16px; padding:22px; width:100%; max-width:300px; text-align:center; box-shadow:0 10px 30px rgba(231,84,160,.25); }
@@ -119,9 +119,7 @@
 </head>
 <body>
 
-<audio id="bgm" preload="auto">
-  <source src="weanbo1.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgm" loop preload="auto"></audio>
 <button class="bgm-btn" id="bgmBtn" title="背景音乐">♪</button>
 
 <div class="top"><div class="wrap"><span>我的文案</span><span><a href="javascript:void(0)" onclick="openPwd('music')">☆</a></span></div></div>
@@ -274,7 +272,7 @@
   </div>
 </div></section>
 
-<footer><div class="wrap"><p>© 2027 梁未安 · 版权所有</p><p><a href="#">隐私政策</a><a href="#">联系</a></p></div></footer>
+<footer><div class="wrap"><p>© 2027 梁未安 · 版权所有</p><p><a href="#">隐私政策</a><a href="https://v.kuaishou.com/7eLe4l7L" target="_blank" rel="noopener">联系</a></p></div></footer>
 
 <div id="authorModal" class="modal-mask"><div class="modal-box">
   <div class="modal-head"><h3>作者中心 · 全站编辑</h3><span onclick="closeAuthor()">×</span></div>
@@ -408,7 +406,7 @@ function applyData(d){
   document.querySelector('#night .emo-quote').textContent = '——梁未安 深夜版';
   var nh = document.querySelectorAll('#night .emo-item h3'), np = document.querySelectorAll('#night .emo-item p');
   nh[0].textContent=d.nightH1; np[0].textContent=d.nightP1; nh[1].textContent=d.nightH2; np[1].textContent=d.nightP2; nh[2].textContent=d.nightH3; np[2].textContent=d.nightP3;
-  var nd = document.querySelector('#night .night-dark'); if(nd){ nd.style.background='#000'; nd.style.marginTop='24px'; nd.style.padding='20px 18px 28px'; }
+  var nd = document.querySelector('#night .night-dark'); if(nd){ nd.style.background='#000'; nd.style.marginTop='24px'; nd.style.padding='20px 0 28px'; }
 }
 function loadData(){ var s = localStorage.getItem('liangweian_data'); var d = s ? JSON.parse(s) : defaults; applyData(d); fillForm(d); }
 function saveAuthor(){ var d={}; keys.forEach(function(k){ d[k]=$(k).value; }); localStorage.setItem('liangweian_data', JSON.stringify(d)); applyData(d); closeAuthor(); alert('已保存，刷新不丢失'); }
@@ -424,26 +422,14 @@ var navs = document.querySelectorAll('nav a'), panels = document.querySelectorAl
 navs.forEach(function(n){ n.onclick=function(){ navs.forEach(x=>x.classList.remove('active')); panels.forEach(p=>p.classList.remove('active')); n.classList.add('active'); document.getElementById(n.dataset.target).classList.add('active'); window.scrollTo(0,0); }; });
 
 var audioStoreKey = 'liangweian_audios'; var currentAudioUrl = ''; var bgm = $('bgm'); var bgmOn = true;
-var bgmList = ['weanbo1.mp3','weanbo2.mp3','weanbo3.mp3','weanbo4.mp3'];
-var bgmIndex = 0;
 function getAudios(){ return JSON.parse(localStorage.getItem(audioStoreKey) || '[]'); }
 function saveAudios(list){ localStorage.setItem(audioStoreKey, JSON.stringify(list)); }
-function playBgm(){
-  if(bgmOn){
-    bgm.src = bgmList[bgmIndex];
-    bgm.play().catch(function(){});
-  }
-}
-bgm.addEventListener('ended', function(){
-  bgmIndex = (bgmIndex + 1) % bgmList.length;
-  bgm.src = bgmList[bgmIndex];
-  if(bgmOn) bgm.play().catch(function(){});
-});
+function playBgm(){ var list = getAudios(); if(list[0] && list[0].url){ bgm.src = list[0].url; if(bgmOn) bgm.play().catch(function(){}); } }
 function renderAudioList(){
   var list = getAudios();
   if(list.length === 0){ list = [{name:'梁未安的作品原声', url:'', video:'', cover:'', time:'2026-12-31 20:08', liked:false}]; saveAudios(list); }
   $('audioCount').textContent = '作品原声 ' + list.length;
-  var html = list.map(function(a,i){ return '<div class="audio-item"><div class="ai-left"><div class="ai-icon">♪</div><div><div style="font-size:13px;font-weight:600;">梁未安 · '+a.name+'</div><div class="ai-time">'+a.time+'</div></div></div><div><button class="audio-item .ai-close" onclick="delAudio('+i+')">×</button> <button class="ai-like" onclick="likeAudio('+i+')">'+(a.liked?'♥ 1':'♡')+'</button></div></div>'; }).join('');
+  var html = list.map(function(a,i){ return '<div class="audio-item"><div class="ai-left"><div class="ai-icon">♪</div><div><div style="font-size:13px;font-weight:600;">梁未安 · '+a.name+'</div><div class="ai-time">'+a.time+'</div></div></div><div><button class="audio-item .ai-close" onclick="delAudio('+i+')">×</button> <button class="ai-link" onclick="likeAudio('+i+')">'+(a.liked?'♥ 1':'♡')+'</button></div></div>'; }).join('');
   $('audioList').innerHTML = html;
   if(list[0]){ $('nowTitle').textContent = '梁未安 · ' + list[0].name; currentAudioUrl = list[0].url; setupPlayer(); }
 }
